@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Precio Dólar Hoy - Dólar Blue, Oficial, MEP y CCL</title>
+<style>
+body{font-family:Arial,sans-serif;background:#0f172a;color:white;margin:0;padding:20px;text-align:center}
+h1{font-size:28px;margin:10px 0}
+.sub{color:#94a3b8;margin-bottom:20px}
+.card{background:#1e293b;border-radius:16px;padding:20px;margin:12px auto;max-width:420px;text-align:left}
+.card b{font-size:18px}
+.precio{font-size:32px;font-weight:bold;color:#22c55e;margin:8px 0}
+small{color:#94a3b8}
+.badge{background:#22c55e;color:black;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+footer{color:#64748b;font-size:13px;margin-top:25px}
+</style>
+</head>
+<body>
+<h1>💵 Precio Dólar Hoy</h1>
+<div class="sub">Cotización en vivo - Argentina<br><span id="fecha"></span></div>
+
+<div class="card"><b>Dólar Blue</b> <span class="badge">POPULAR</span><div class="precio" id="blue">Cargando...</div><small>Compra: <span id="blue-compra">-</span> | Venta: <span id="blue-venta">-</span></small></div>
+<div class="card"><b>Dólar Oficial</b><div class="precio" id="oficial">Cargando...</div><small>Compra: <span id="oficial-compra">-</span> | Venta: <span id="oficial-venta">-</span></small></div>
+<div class="card"><b>Dólar MEP / Bolsa</b><div class="precio" id="mep">Cargando...</div><small>Compra: <span id="mep-compra">-</span> | Venta: <span id="mep-venta">-</span></small></div>
+<div class="card"><b>Dólar CCL / Contado con Liqui</b><div class="precio" id="ccl">Cargando...</div><small>Compra: <span id="ccl-compra">-</span> | Venta: <span id="ccl-venta">-</span></small></div>
+<div class="card"><b>Dólar Tarjeta / Turista</b><div class="precio" id="tarjeta">Cargando...</div><small>Compra: <span id="tarjeta-compra">-</span> | Venta: <span id="tarjeta-venta">-</span></small></div>
+
+<footer>preciodolarhoy.com - Actualizado cada minuto<br>Fuente: DolarApi.com</footer>
+
+<script>
+document.getElementById('fecha').textContent = new Date().toLocaleString('es-AR');
+async function cargar(){
+try{
+let r = await fetch('https://dolarapi.com/v1/dolares');
+let d = await r.json();
+let buscar = (n) => d.find(x => x.casa === n);
+let poner = (casa, id) => {
+let v = buscar(casa);
+if(v){
+document.getElementById(id).textContent = '$' + v.venta.toLocaleString('es-AR');
+document.getElementById(id+'-compra').textContent = '$' + v.compra.toLocaleString('es-AR');
+document.getElementById(id+'-venta').textContent = '$' + v.venta.toLocaleString('es-AR');
+}
+};
+poner('blue','blue');
+poner('oficial','oficial');
+poner('bolsa','mep');
+poner('contadoconliqui','ccl');
+poner('tarjeta','tarjeta');
+}catch(e){ console.log('error',e); }
+}
+cargar();
+setInterval(cargar, 60000);
+</script>
+</body>
+</html>
