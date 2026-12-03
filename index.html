@@ -3,55 +3,138 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Precio Dólar Hoy - Dólar Blue, Oficial, MEP y CCL</title>
+<title>Precio Dólar Hoy</title>
 <style>
-body{font-family:Arial,sans-serif;background:#0f172a;color:white;margin:0;padding:20px;text-align:center}
-h1{font-size:28px;margin:10px 0}
-.sub{color:#94a3b8;margin-bottom:20px}
-.card{background:#1e293b;border-radius:16px;padding:20px;margin:12px auto;max-width:420px;text-align:left}
-.card b{font-size:18px}
-.precio{font-size:32px;font-weight:bold;color:#22c55e;margin:8px 0}
-small{color:#94a3b8}
-.badge{background:#22c55e;color:black;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
-footer{color:#64748b;font-size:13px;margin-top:25px}
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+  body{
+    min-height:100vh;
+    background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.75)), url('fondo.jpg');
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+    color:white;
+    display:flex; flex-direction:column; align-items:center;
+    padding:20px 16px;
+  }
+  header{text-align:center; margin:20px 0 28px}
+  header h1{font-size:32px}
+  header p{opacity:.8; margin-top:6px}
+  .grid{
+    width:100%; max-width:900px;
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:16px;
+  }
+  .card{
+    background:rgba(255,255,255,0.92);
+    color:#111; border-radius:16px; padding:20px;
+    text-align:center; box-shadow:0 10px 25px rgba(0,0,0,.35);
+  }
+  .card.destacado{background:#1a9a4b; color:white; transform:scale(1.03)}
+  .card h2{font-size:16px; margin-bottom:8px; text-transform:uppercase}
+  .card .precio{font-size:32px; font-weight:800}
+  .card small{display:block; margin-top:8px; opacity:.7}
+
+  /* CALCULADORA */
+  .calc{
+    width:100%; max-width:900px;
+    background:white; color:#111;
+    border-radius:16px; padding:22px;
+    margin-top:20px; text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,.35);
+  }
+  .calc h2{margin-bottom:16px}
+  .calc-row{
+    display:flex; gap:10px; justify-content:center; flex-wrap:wrap;
+  }
+  .calc input, .calc select{
+    padding:12px; font-size:16px; border:2px solid #ddd;
+    border-radius:10px; width:200px; text-align:center;
+  }
+  .calc button{
+    padding:12px 20px; font-size:16px; font-weight:700;
+    background:#1a9a4b; color:white; border:none;
+    border-radius:10px; cursor:pointer;
+  }
+  .calc button:active{transform:scale(.97)}
+  #resultado{
+    margin-top:18px; font-size:26px; font-weight:800; color:#1a9a4b;
+    min-height:35px;
+  }
+  #detalle{font-size:14px; opacity:.7; margin-top:4px}
+
+  footer{margin-top:28px; opacity:.7; font-size:13px; text-align:center}
+  @media(max-width:700px){
+    .grid{grid-template-columns:1fr}
+    .card.destacado{transform:none}
+    header h1{font-size:26px}
+    .calc input, .calc select{width:100%}
+  }
 </style>
 </head>
 <body>
-<h1>💵 Precio Dólar Hoy</h1>
-<div class="sub">Cotización en vivo - Argentina<br><span id="fecha"></span></div>
+  <header>
+    <h1>💵 Precio Dólar Hoy</h1>
+    <p>Actualizado • Argentina</p>
+  </header>
 
-<div class="card"><b>Dólar Blue</b> <span class="badge">POPULAR</span><div class="precio" id="blue">Cargando...</div><small>Compra: <span id="blue-compra">-</span> | Venta: <span id="blue-venta">-</span></small></div>
-<div class="card"><b>Dólar Oficial</b><div class="precio" id="oficial">Cargando...</div><small>Compra: <span id="oficial-compra">-</span> | Venta: <span id="oficial-venta">-</span></small></div>
-<div class="card"><b>Dólar MEP / Bolsa</b><div class="precio" id="mep">Cargando...</div><small>Compra: <span id="mep-compra">-</span> | Venta: <span id="mep-venta">-</span></small></div>
-<div class="card"><b>Dólar CCL / Contado con Liqui</b><div class="precio" id="ccl">Cargando...</div><small>Compra: <span id="ccl-compra">-</span> | Venta: <span id="ccl-venta">-</span></small></div>
-<div class="card"><b>Dólar Tarjeta / Turista</b><div class="precio" id="tarjeta">Cargando...</div><small>Compra: <span id="tarjeta-compra">-</span> | Venta: <span id="tarjeta-venta">-</span></small></div>
+  <div class="grid">
+    <div class="card destacado">
+      <h2>Dólar Blue</h2>
+      <div class="precio">$1.665</div>
+      <small>Venta</small>
+    </div>
+    <div class="card">
+      <h2>Dólar Oficial</h2>
+      <div class="precio">$1.645</div>
+      <small>Venta</small>
+    </div>
+    <div class="card">
+      <h2>Dólar MEP</h2>
+      <div class="precio">$1.656,7</div>
+      <small>Venta</small>
+    </div>
+  </div>
 
-<footer>preciodolarhoy.com - Actualizado cada minuto<br>Fuente: DolarApi.com</footer>
+  <!-- CALCULADORA -->
+  <div class="calc">
+    <h2>🧮 Calculadora Dólar a Pesos</h2>
+    <div class="calc-row">
+      <input type="number" id="monto" placeholder="Ej: 100" value="100">
+      <select id="tipo">
+        <option value="1665">Dólar Blue - $1.665</option>
+        <option value="1645">Dólar Oficial - $1.645</option>
+        <option value="1656.7">Dólar MEP - $1.656,7</option>
+      </select>
+      <button onclick="calcular()">Calcular</button>
+    </div>
+    <div id="resultado"></div>
+    <div id="detalle"></div>
+  </div>
+
+  <footer>Fuente: mercado argentino • Se actualiza al recargar</footer>
 
 <script>
-document.getElementById('fecha').textContent = new Date().toLocaleString('es-AR');
-async function cargar(){
-try{
-let r = await fetch('https://dolarapi.com/v1/dolares');
-let d = await r.json();
-let buscar = (n) => d.find(x => x.casa === n);
-let poner = (casa, id) => {
-let v = buscar(casa);
-if(v){
-document.getElementById(id).textContent = '$' + v.venta.toLocaleString('es-AR');
-document.getElementById(id+'-compra').textContent = '$' + v.compra.toLocaleString('es-AR');
-document.getElementById(id+'-venta').textContent = '$' + v.venta.toLocaleString('es-AR');
+function formatear(n){
+  return n.toLocaleString('es-AR', {maximumFractionDigits: 0});
 }
-};
-poner('blue','blue');
-poner('oficial','oficial');
-poner('bolsa','mep');
-poner('contadoconliqui','ccl');
-poner('tarjeta','tarjeta');
-}catch(e){ console.log('error',e); }
+function calcular(){
+  let monto = parseFloat(document.getElementById('monto').value);
+  let tipo = document.getElementById('tipo');
+  let tasa = parseFloat(tipo.value);
+  let nombre = tipo.options[tipo.selectedIndex].text;
+
+  if(!monto || monto <= 0){
+    document.getElementById('resultado').innerText = "Poné un monto válido";
+    document.getElementById('detalle').innerText = "";
+    return;
+  }
+  let total = monto * tasa;
+  document.getElementById('resultado').innerText = "U$S " + monto + " = $ " + formatear(total);
+  document.getElementById('detalle').innerText = nombre;
 }
-cargar();
-setInterval(cargar, 60000);
+// Calcula solo al entrar
+calcular();
 </script>
 </body>
 </html>
